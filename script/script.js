@@ -1,15 +1,33 @@
+//variaveis
 let item = document.querySelector("#item")
 let lista = document.querySelector("#lista")
-const bntAdicionar = document.querySelector("form button")
-document.querySelector("remover").onclick = remover_item
 
+//chamando botao
+const bntAdicionar = document.querySelector("form button")
+
+let ToDoList = []
+
+//adicionando itens a lista
 bntAdicionar.addEventListener("click", function (e) {
+    //tirando o padrao do botao
     e.preventDefault()
 
-    lista.innerHTML += `<li>${item.value}<button id="remover">remover</button></li>`
+    //colocando valores no array
+    ToDoList.push(item.value)
+    //puxando o ultimo item do array
+    const ultimoItem = ToDoList.at(-1)
+
+    lista.innerHTML += `<li>${ultimoItem} <button onclick="remover(this)">remover</button></li>`
+
+    item.value = ""
+
 })
 
-function remover_item() {
-    lista.innerHTML -= ""
+//removendo item
+function remover(botao) {
+    const li = botao.parentElement
+    li.remove()
 
+    const texto = li.firstChild.textContent.trim()
+    ToDoList = ToDoList.filter(tarefa => tarefa !==texto)
 }
